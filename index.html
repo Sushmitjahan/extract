@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ElGamal & Message Authentication CT</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>ElGamal & Message Authentication CT</h1>
+      <p>Syllabus-focused scenario-based class test with camera-required student mode.</p>
+    </div>
+    <div class="status-pill" id="modePill">Not started</div>
+  </header>
+
+  <main>
+    <section id="entryScreen" class="card">
+      <h2>Entry</h2>
+      <p class="notice"><strong>Student Enter</strong> requires camera permission and fullscreen. <strong>Teacher Enter</strong> does not require camera, but the teacher passcode is required and all teacher-mode reports are marked invalid for student submission.</p>
+
+      <div class="grid two">
+        <div class="entry-box student-box">
+          <h3>Student Enter</h3>
+          <p>Camera is required. If camera permission is denied, the CT will not start.</p>
+          <button id="studentEnterBtn" class="primary">Enter as Student</button>
+        </div>
+        <div class="entry-box teacher-box">
+          <h3>Teacher Enter</h3>
+          <p>No camera required. For teacher testing and preview only.</p>
+          <button id="teacherEnterBtn" class="secondary">Enter as Teacher</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="teacherPassScreen" class="card hidden">
+      <h2>Teacher Passcode Required</h2>
+      <p class="notice">Teacher Preview Mode is only for checking the test without a camera. Every teacher attempt is marked locally and will appear in the report if the same browser later enters Student Exam Mode.</p>
+      <label>
+        Teacher Passcode
+        <input id="teacherGatePasscode" type="password" placeholder="Enter teacher passcode" autocomplete="off" />
+      </label>
+      <div class="actions">
+        <button id="unlockTeacherBtn" class="secondary">Unlock Teacher Preview</button>
+        <button id="teacherPassBackBtn" class="ghost">Back</button>
+      </div>
+    </section>
+
+    <section id="setupScreen" class="card hidden">
+      <h2 id="setupTitle">Setup</h2>
+      <div id="teacherWarning" class="danger hidden">
+        <strong>TEACHER PREVIEW MODE:</strong> Camera is disabled. Any generated report will contain a teacher-mode flag and will not be valid for student submission.
+      </div>
+
+      <div class="grid two">
+        <label>
+          Student Name
+          <input id="studentName" type="text" placeholder="Enter full name" autocomplete="off" />
+        </label>
+        <label>
+          Student ID / Roll
+          <input id="studentId" type="text" placeholder="Example: 223311001" autocomplete="off" />
+        </label>
+      </div>
+
+      <div class="grid two">
+        <label>
+          Section / Batch
+          <input id="studentSection" type="text" placeholder="Example: 62A" autocomplete="off" />
+        </label>
+        <label>
+          Integrity Note
+          <input type="text" value="Student mode requires camera. Teacher mode is flagged." readonly />
+        </label>
+      </div>
+
+      <div id="cameraBox" class="camera-box hidden">
+        <video id="cameraPreview" autoplay playsinline muted></video>
+        <canvas id="hiddenCanvas" class="hidden"></canvas>
+        <div>
+          <p id="cameraStatus">Camera not started.</p>
+          <p class="muted">This version does not record video. It keeps a live camera preview and stores proctoring flags.</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="startExamBtn" class="primary">Start CT</button>
+        <button id="backBtn" class="ghost">Back</button>
+      </div>
+    </section>
+
+    <section id="examScreen" class="hidden">
+      <div class="exam-header card sticky">
+        <div>
+          <h2>Class Test</h2>
+          <p id="examMeta">ElGamal Encryption, Digital Signature, Hashing, and Basic Message Authentication Protocol</p>
+        </div>
+        <div class="timer" id="timer">30:00</div>
+        <button id="submitBtnTop" class="danger-btn">Submit CT</button>
+      </div>
+
+      <div id="teacherModeBanner" class="danger hidden">
+        TEACHER PREVIEW MODE - Camera not required. Report will be flagged as teacher mode / invalid for student submission.
+      </div>
+
+      <div class="layout">
+        <aside class="card proctor-panel">
+          <h3>Proctoring</h3>
+          <p><strong>Mode:</strong> <span id="modeLabel">-</span></p>
+          <p><strong>Camera:</strong> <span id="cameraLabel">-</span></p>
+          <p><strong>Flags:</strong> <span id="flagCount">0</span></p>
+          <video id="examCameraPreview" autoplay playsinline muted class="small-video hidden"></video>
+          <ul id="flagList" class="flag-list"></ul>
+        </aside>
+
+        <form id="questionForm" class="questions"></form>
+      </div>
+
+      <div class="card actions bottom-actions">
+        <button id="submitBtnBottom" type="button" class="danger-btn">Submit CT</button>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="card hidden">
+      <h2>Result</h2>
+      <div id="mailStatus" class="notice">Preparing email submission...</div>
+      <div id="resultSummary"></div>
+      <div class="actions">
+        <button id="downloadJsonBtn" class="primary">Download JSON Backup</button>
+        <button id="downloadCsvBtn" class="secondary">Download CSV Backup</button>
+        <button id="printBtn" class="ghost">Print / Save Local Copy</button>
+      </div>
+      <div id="answerReview" class="answer-review"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Static GitHub Pages front end. Automatic PDF email requires the included Google Apps Script endpoint.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
